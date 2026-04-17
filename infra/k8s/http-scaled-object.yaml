@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: brave-hawking-4e7263a52c-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-d6f6a6-coll-749239999e2843e7bae93d251c447ecc/ # e.g. /infallible-naveen-... brave-hawking-4e7263a52c/
+  scaleTargetRef:
+    name: brave-hawking-4e7263a52c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: brave-hawking-4e7263a52c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
